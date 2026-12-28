@@ -1,12 +1,12 @@
 from typing import List
-from models.schemas import AnswerEvaluation, FinalFeedback
+from models.schemas import FinalFeedback, FocusArea
 
 
-def format_candidate_context(target_role: str, background: str | None, focus_area: str) -> str:
+def format_candidate_context(target_role: str, background: str | None, focus_area: FocusArea) -> str:
     """Build a candidate context block to inject into prompts."""
     lines = [
         f"Target Role: {target_role}",
-        f"Focus Area: {focus_area}",
+        f"Focus Area: {focus_area.value}",
     ]
     if background:
         lines.append(f"Candidate Background: {background}")

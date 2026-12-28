@@ -12,7 +12,7 @@ FOCUS_OPTIONS = {
 }
 
 
-def prompt_candidate_profile() -> CandidateProfile:
+def prompt_candidate_profile() -> tuple[CandidateProfile, int]:
     print("\n" + "═" * 60)
     print("  AI MOCK INTERVIEW COACH")
     print("═" * 60)
@@ -58,7 +58,8 @@ def prompt_candidate_profile() -> CandidateProfile:
 def check_api_key():
     if not os.environ.get("GROQ_API_KEY"):
         print("\n[ERROR] GROQ_API_KEY environment variable is not set.")
-        print("Set it with: $env:GROQ_API_KEY='your_key_here'\n")
+        print("Windows (PowerShell): $env:GROQ_API_KEY='your_key_here'")
+        print("Mac / Linux:          export GROQ_API_KEY=your_key_here\n")
         sys.exit(1)
 
 
