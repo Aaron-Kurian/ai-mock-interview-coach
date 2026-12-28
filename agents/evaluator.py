@@ -7,7 +7,7 @@ from models.schemas import CandidateProfile, AnswerEvaluation
 
 def load_prompt() -> str:
     prompt_path = os.path.join(os.path.dirname(__file__), "..", "prompts", "evaluator.txt")
-    with open(os.path.normpath(prompt_path), "r") as f:
+    with open(os.path.normpath(prompt_path), "r", encoding="utf-8") as f:
         return f.read()
 
 

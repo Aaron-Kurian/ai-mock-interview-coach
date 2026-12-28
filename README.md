@@ -6,10 +6,11 @@ A multi-agent AI system that conducts realistic mock interviews and delivers str
 
 ## Setup
 
-**Prerequisites:** Python 3.11+
+You need Python 3.11 or newer and a Groq API key (create one at https://console.groq.com).
 
 ```bash
-# 1. Clone or unzip the project
+# 1. Clone the project
+git clone https://github.com/Aaron-Kurian/ai-mock-interview-coach.git
 cd ai-mock-interview-coach
 
 # 2. Create a virtual environment
@@ -19,14 +20,30 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Set your Anthropic API key
-export ANTHROPIC_API_KEY=your_key_here   # Windows: set ANTHROPIC_API_KEY=your_key_here
+# 4. Set your Groq API key
+export GROQ_API_KEY=your_key_here     # Windows PowerShell: $env:GROQ_API_KEY='your_key_here'
 
 # 5. Run the interview
 python main.py
 ```
 
----
+The default model is `openai/gpt-oss-120b`. To try another Groq reasoning model, set `GROQ_MODEL`.
+
+## Project Structure
+
+```
+main.py                  Starts the app and asks for the role, focus area and number of questions
+agents/
+  interviewer.py         Asks the questions
+  evaluator.py           Scores each answer
+  coach.py               Writes the final report
+orchestrator/session.py  Runs the interview and connects the three agents
+models/schemas.py        Pydantic data models
+utils/llm_client.py      Calls the Groq API and reads JSON replies
+utils/helpers.py         Text formatting
+prompts/                 The instructions given to each agent
+transcripts/             Example interviews
+```
 
 ## Architecture
 
